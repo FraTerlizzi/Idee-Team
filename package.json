@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "artefatto": "parcel build index.html --dist-dir dist --no-source-maps --no-cache && html-inline -i dist/index.html -b dist -o bundle.html",
+    "verifica": "node scripts/verifica-dati.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
@@ -55,16 +57,23 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@parcel/config-default": "^2.16.4",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.1",
+    "html-inline": "^1.2.0",
     "oxlint": "^1.94.0",
+    "parcel": "^2.16.4",
+    "parcel-resolver-tspaths": "^0.0.9",
     "postcss": "^8.5.34",
     "tailwindcss": "3.4.1",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
+  },
+  "@parcel/resolver-default": {
+    "packageExports": true
   }
 }

@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# build per claude.ai
+.parcel-cache
+bundle.html
