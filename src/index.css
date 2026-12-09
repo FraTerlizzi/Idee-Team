@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tema: bianco e verde petrolio, ambra per le scadenze vicine; scuro automatico come il sistema */
+@layer base {
+  :root {
+    --background: 180 9% 97%;
+    --foreground: 174 16% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 174 16% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 174 16% 11%;
+    --primary: 184 80% 21%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 180 14% 91%;
+    --secondary-foreground: 184 60% 18%;
+    --muted: 180 12% 93%;
+    --muted-foreground: 177 8% 39%;
+    --accent: 180 14% 91%;
+    --accent-foreground: 184 60% 18%;
+    --destructive: 4 72% 41%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 12% 88%;
+    --input: 180 12% 84%;
+    --ring: 36 100% 40%;
+    --radius: 0.5rem;
+    --band: 184 80% 21%;
+    --ok: 151 59% 30%;
+    --amber: 36 100% 33%;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 190 19% 7%;
+      --foreground: 180 20% 92%;
+      --card: 190 18% 11%;
+      --card-foreground: 180 20% 92%;
+      --popover: 190 18% 11%;
+      --popover-foreground: 180 20% 92%;
+      --primary: 183 48% 58%;
+      --primary-foreground: 190 30% 8%;
+      --secondary: 188 16% 18%;
+      --secondary-foreground: 180 20% 92%;
+      --muted: 188 16% 16%;
+      --muted-foreground: 180 10% 64%;
+      --accent: 188 16% 18%;
+      --accent-foreground: 180 20% 92%;
+      --destructive: 4 100% 75%;
+      --destructive-foreground: 190 30% 8%;
+      --border: 188 14% 19%;
+      --input: 188 14% 24%;
+      --ring: 36 100% 65%;
+      --band: 185 70% 14%;
+      --ok: 150 52% 63%;
+      --amber: 36 100% 65%;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Figtree, system-ui, sans-serif;
+    font-size: 16px;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
